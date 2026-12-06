@@ -3,8 +3,7 @@ import SwiftUI
 struct RecipeDetailView: View {
     let meal: Meal
 
-    // Por ahora solo cambia en pantalla.
-    // Alejandro conectará esto con Core Data (guardar/eliminar).
+    private let persistence = PersistenceController.shared
     @State private var isFavorite: Bool = false
 
     var body: some View {
@@ -63,6 +62,9 @@ struct RecipeDetailView: View {
         }
         .navigationTitle("Detalle")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            isFavorite = persistence.estaGuardada(idMeal: meal.idMeal)
+        }
     }
 
     // MARK: - Partes de la pantalla
@@ -114,8 +116,12 @@ struct RecipeDetailView: View {
     // MARK: - Acciones
 
     private func toggleFavorite() {
-        isFavorite.toggle()
-        // TODO (Alejandro): aquí llamar a Core Data para guardar o eliminar `meal`.
+        if isFavorite {
+            persistence.eliminarReceta(idMeal: meal.idMeal)
+        } else {
+            persistence.guardarReceta(meal)
+        }
+        isFavorite = persistence.estaGuardada(idMeal: meal.idMeal)
     }
 }
 
