@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="RecetaFavorita" representedClassName="RecetaFavorita" syncable="YES" codeGenerationType="class">
+        <attribute name="idMeal" attributeType="String"/>
+        <attribute name="strMeal" attributeType="String"/>
+        <attribute name="strMealThumb" optional="YES" attributeType="String"/>
+        <attribute name="strInstructions" optional="YES" attributeType="String"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="idMeal"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+</model>
